@@ -140,7 +140,7 @@ int main() {
     std::error_code remove_error;
     std::filesystem::remove(config_path, remove_error);
 
-    CHECK(std::string(kVersion) == "1.0.0");
+    CHECK(std::string(kVersion) == "1.0.1");
 
     SynthEngine fallback_rate(0.0);
     fallback_rate.play_chord({60, 64, 67});

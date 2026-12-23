@@ -18,6 +18,11 @@ export XDG_CONFIG_HOME="$DATA_DIR"
 export XDG_DATA_HOME="$DATA_DIR"
 export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
 
+# Older Brick launchers may not supply a device name.
+case "${DEVICE:-${TRIMUI_MODEL:-brick}}" in
+    brick|"Trimui Brick") export BRKCHRD_INPUT_PROFILE="${BRKCHRD_INPUT_PROFILE:-nextui}" ;;
+esac
+
 cd "$PAK_DIR" || exit 1
 chmod +x "$BIN" 2>/dev/null || true
 

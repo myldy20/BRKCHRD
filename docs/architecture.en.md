@@ -1,4 +1,4 @@
-# BRKCHRD 0.5.1 Architecture — English
+# BRKCHRD 1.0.1 Architecture — English
 
 ## Modules
 
@@ -45,6 +45,8 @@ The tested Knulli mapping exposes four distinct rear controls:
 - physical L2: SDL left trigger;
 - physical R1: SDL right-stick button;
 - physical R2: SDL right trigger.
+
+On NextUI the Brick Pak selects `BRKCHRD_INPUT_PROFILE=nextui`. F1/F2 send SDL stick clicks and L1/R1 send shoulder events. The trigger axes stay the same. The application resolves physical controls before applying the rear swaps. Set `BRKCHRD_INPUT_PROFILE=legacy` for a custom Knulli-style mapping.
 
 Current roles:
 

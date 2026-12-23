@@ -98,13 +98,13 @@ NextUI:
 sh tools/package_nextui.sh build-aarch64 dist
 ```
 
-Both packagers read the archive version from the CMake project version through `tools/project_version.sh`. Both packages include the same executable, documentation, GPL text, origin notice and third-party notices. Platform launchers only adapt paths and persistent storage.
+Both packagers read the archive version from the CMake project version through `tools/project_version.sh`. Both packages include the same executable, documentation, GPL text, origin notice and third-party notices. Launchers set paths and storage. The NextUI launcher also selects the Brick input profile.
 
 ## Versioning and releases
 
 For a release:
 
-1. update the CMake project version and `kVersion` in `src/sdl_main.cpp`;
+1. update the CMake project version and the version check in `tests/test_main.cpp`;
 2. update README, manuals, `pak.json` and platform metadata where the displayed version appears;
 3. add `docs/releases/vX.Y.Z.md`;
 4. merge only after the normal `build` workflow is green;

@@ -1,12 +1,12 @@
-# BRKCHRD 1.0.0 Contributor Hardware QA Checklist
+# BRKCHRD 1.0.1 Contributor Hardware QA Checklist
 
 This document is for a contributor, developer or release tester validating a physical TrimUI Brick. Ordinary users do not need to complete it. Automated CI already covers compilation, unit tests, headless SDL startup, audio rendering and package structure.
 
 ## Installation and basic operation
 
-- install the 1.0.0 PortMaster or NextUI package;
+- install the 1.0.1 PortMaster or NextUI package;
 - confirm the application opens and ABXY produces sound;
-- confirm the header reports 1.0.0;
+- confirm the header reports 1.0.1;
 - confirm exit returns cleanly to the frontend and silences audio.
 
 ## English and Russian interface
@@ -67,7 +67,7 @@ Test CORE, DIATONIC+ and BORROWED. R1/R2 must act only while held; R2 has priori
 - L1 cycles CHORD → SOUND → PERF FX, or CHORD ↔ SOUND when PERF FX is Off;
 - L2 selects the alternate layer on every screen;
 - `SWAP L1/L2` corrects reversed physical order;
-- front controls change octave within −2…+2;
+- press F1 and F2 on each firmware with both SWAP settings off and then on. Only the octave should change within −2…+2. After release, the screen and chord bank must stay unchanged.
 - with Voice Lead Off, every voice moves exactly twelve semitones;
 - with Voice Lead On, voicings remain near the requested register.
 

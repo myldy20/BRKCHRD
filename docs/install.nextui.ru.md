@@ -1,19 +1,19 @@
-# Установка BRKCHRD 1.0.0 в NextUI
+# Установка BRKCHRD 1.0.1 в NextUI
 
 ## Где скачать архив
 
 Скачайте готовый Pak здесь:
 
-**[`brkchrd-v1.0.0-nextui-tg5040.zip`](https://github.com/myldy20/BRKCHRD/releases/download/v1.0.0/brkchrd-v1.0.0-nextui-tg5040.zip)**
+**[`brkchrd-v1.0.1-nextui-tg5040.zip`](https://github.com/myldy20/BRKCHRD/releases/download/v1.0.1/brkchrd-v1.0.1-nextui-tg5040.zip)**
 
-Либо откройте [последний релиз](https://github.com/myldy20/BRKCHRD/releases/latest), разверните раздел **Assets** и выберите `brkchrd-v1.0.0-nextui-tg5040.zip`.
+Либо откройте [последний релиз](https://github.com/myldy20/BRKCHRD/releases/latest), разверните раздел **Assets** и выберите `brkchrd-v1.0.1-nextui-tg5040.zip`.
 
 > Не используйте зелёную кнопку **Code → Download ZIP**. Она скачивает исходный код, а не готовый Pak.
 
 BRKCHRD выпускается как нативный Pak для платформы `tg5040`:
 
 ```text
-brkchrd-v1.0.0-nextui-tg5040.zip
+brkchrd-v1.0.1-nextui-tg5040.zip
 ```
 
 ## Структура пакета
@@ -52,7 +52,9 @@ SD/.userdata/tg5040/logs/BRKCHRD.txt
 
 ## Обновление
 
-Распакуйте архив 1.0.0 поверх существующего дерева `Tools/tg5040/`. Не удаляйте `.userdata`, если не нужен сброс к заводским значениям.
+Распакуйте архив 1.0.1 поверх существующего дерева `Tools/tg5040/`. Не удаляйте `.userdata`, если не нужен сброс к заводским значениям.
+
+Для исправления кнопок Brick обновите оба файла, `launch.sh` и `brkchrd-sdl.aarch64`. Если включали SWAP из-за перепутанных F1/F2, выключите эти опции. Они меняют местами только задние кнопки.
 
 Для сброса только BRKCHRD переименуйте:
 
