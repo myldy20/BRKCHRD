@@ -1,4 +1,4 @@
-# BRKCHRD 0.5.1 Troubleshooting — English
+# BRKCHRD 1.0.1 Troubleshooting — English
 
 ## PortMaster entry is missing
 
@@ -43,9 +43,11 @@ SD/.userdata/tg5040/logs/BRKCHRD.txt
 
 Common causes are a missing executable, wrong architecture, missing execute permission, SDL initialisation failure or an incomplete extraction.
 
-## L1 and L2 are reversed
+## F1/F2 and L1/R1 are mixed up on NextUI
 
-Expected 0.5.1 roles:
+Reinstall the full 1.0.1 Pak, including the launcher. The `Brick buttons` line in the log should show `F1=leftstick F2=rightstick L1=leftshoulder R1=rightshoulder`. The two SWAP settings only affect rear buttons.
+
+## L1 and L2 are reversed
 
 ```text
 L1 press = cycle CHORD / SOUND / PERF FX

@@ -1,4 +1,4 @@
-# BRKCHRD 1.0.0 — NextUI Pak
+# BRKCHRD 1.0.1 — NextUI Pak
 
 Native `tg5040` package for TrimUI Brick and compatible NextUI devices.
 
@@ -20,7 +20,7 @@ The external data location preserves the selected language, CHORD DPAD mode and 
 
 ## Controls
 
-- front illuminated left/right: octave down/up;
+- front F1/F2 lower and raise the octave. Update both `launch.sh` and the executable when upgrading.
 - L1 press: CHORD → SOUND → PERF FX;
 - L2 hold: alternate layer;
 - R1/R2 hold: alternate chord banks;

@@ -1,10 +1,10 @@
-# BRKCHRD 1.0.0 Controls — English
+# BRKCHRD 1.0.1 Controls — English
 
 ## TrimUI Brick mapping
 
-On the tested Knulli controller profile:
+Knulli and NextUI use different SDL buttons. The NextUI launcher selects the Brick profile automatically.
 
-- front illuminated left/right: octave down/up;
+- front F1/F2 lower and raise the octave.
 - rear L1: cycle the D-pad screen;
 - rear L2: hold the alternate layer;
 - rear R1/R2: hold alternate chord banks;

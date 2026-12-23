@@ -4,6 +4,7 @@
 #include "brkchrd/music.hpp"
 #include "brkchrd/synth.hpp"
 #include "brkchrd/version.hpp"
+#include "controller_layout.hpp"
 #include "ui_i18n.hpp"
 
 #include <SDL.h>
@@ -1079,7 +1080,6 @@ void log_controller(SDL_GameController* controller) {
               << " axes=" << SDL_JoystickNumAxes(joystick)
               << " hats=" << SDL_JoystickNumHats(joystick) << '\n';
     if (char* mapping = SDL_GameControllerMapping(controller)) { std::cerr << "mapping: " << mapping << '\n'; SDL_free(mapping); }
-    std::cerr << "roles: shoulders=front octave, physical L1=mode, physical L2=alt layer, R1/R2=chord banks\n";
 }
 
 } // namespace
@@ -1121,6 +1121,11 @@ int main(int, char**) {
     audio_state.sample_rate = obtained.freq;
     SDL_PauseAudioDevice(audio, 0);
 
+    const auto buttons = brick_buttons(std::getenv("BRKCHRD_INPUT_PROFILE"));
+    std::cerr << "Brick buttons: F1=" << SDL_GameControllerGetStringForButton(buttons.f1)
+              << " F2=" << SDL_GameControllerGetStringForButton(buttons.f2)
+              << " L1=" << SDL_GameControllerGetStringForButton(buttons.l1)
+              << " R1=" << SDL_GameControllerGetStringForButton(buttons.r1) << '\n';
     SDL_GameController* controller = nullptr;
     for (int i = 0; i < SDL_NumJoysticks(); ++i) if (SDL_IsGameController(i)) { controller = SDL_GameControllerOpen(i); if (controller) break; }
     log_controller(controller);
@@ -1164,13 +1169,13 @@ int main(int, char**) {
                 if (auto face = face_button(button)) {
                     if (down) { press_face(input, *face); update_chord(state, ui, input, current, previous, synth); }
                     else { release_face(input, *face, current, synth); if (input.active_face) update_chord(state, ui, input, current, previous, synth); }
-                } else if (button == SDL_CONTROLLER_BUTTON_LEFTSHOULDER) {
+                } else if (button == buttons.f1) {
                     input.front_left = down; if (down) change_octave(state, ui, -1, input, current, previous, synth);
-                } else if (button == SDL_CONTROLLER_BUTTON_RIGHTSHOULDER) {
+                } else if (button == buttons.f2) {
                     input.front_right = down; if (down) change_octave(state, ui, 1, input, current, previous, synth);
-                } else if (button == SDL_CONTROLLER_BUTTON_LEFTSTICK) {
+                } else if (button == buttons.l1) {
                     set_left_physical(ui, state, input, true, down, current, previous, synth);
-                } else if (button == SDL_CONTROLLER_BUTTON_RIGHTSTICK) {
+                } else if (button == buttons.r1) {
                     set_right_physical(ui, state, input, true, down, current, previous, synth);
                 } else if (button == SDL_CONTROLLER_BUTTON_DPAD_UP || button == SDL_CONTROLLER_BUTTON_DPAD_DOWN ||
                            button == SDL_CONTROLLER_BUTTON_DPAD_LEFT || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT) {

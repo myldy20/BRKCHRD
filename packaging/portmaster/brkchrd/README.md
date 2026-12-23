@@ -1,4 +1,4 @@
-# BRKCHRD 1.0.0 — PortMaster / Knulli
+# BRKCHRD 1.0.1 — PortMaster / Knulli
 
 Extract the archive into the PortMaster ports directory. The package includes the native AArch64 executable, project artwork, GPLv3 and attribution notices, and complete English/Russian documentation under `brkchrd/docs/`.
 
@@ -32,7 +32,7 @@ brkchrd/conf/brkchrd.log
 
 ---
 
-# BRKCHRD 1.0.0 — PortMaster / Knulli
+# BRKCHRD 1.0.1 — PortMaster / Knulli
 
 Распакуйте архив в каталог портов PortMaster. В пакет входят нативный AArch64-бинарник, оформление проекта, полный текст GPLv3, уведомление об исходном проекте и документация на русском и английском в `brkchrd/docs/`.
 
