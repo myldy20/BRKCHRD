@@ -65,6 +65,8 @@ jobs:
         run: |
           grep -q "BRKCHRD $VERSION" docs/manual.en.md
           grep -q "BRKCHRD $VERSION" docs/manual.ru.md
+          jq -e --arg tag "v$VERSION" --arg zip "brkchrd-v${VERSION}-nextui-tg5040.zip" \
+            '.version == $tag and .release_filename == $zip' pak.json
           grep -q 'LANGUAGE' docs/controls.en.md
           grep -q 'ЯЗЫК' docs/controls.ru.md
           grep -q 'CHORD DPAD' docs/controls.en.md
@@ -130,7 +132,12 @@ jobs:
               apt-get install -y -qq --no-install-recommends build-essential cmake pkg-config libsdl2-dev zip file
               cmake -S . -B build-aarch64 -DCMAKE_BUILD_TYPE=Release
               cmake --build build-aarch64 --parallel 2
-              ctest --test-dir build-aarch64 --output-on-failure
+              # Ubuntu 20.04 ships CTest 3.16, which ignores --test-dir.
+              (
+                cd build-aarch64
+                ctest -N | grep -q brkchrd-controller-tests
+                ctest --output-on-failure
+              )
               strip build-aarch64/brkchrd-sdl
               sh ./tools/package_portmaster.sh build-aarch64 dist
               sh ./tools/package_nextui.sh build-aarch64 dist
